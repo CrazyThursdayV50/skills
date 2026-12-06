@@ -1,31 +1,45 @@
 ---
 name: ddd-style
 description: >
-  按 DDD 写代码。一个限界上下文一个模块；模块内分领域对象、领域服务、资源库、防腐层、应用服务和接入。业务规则写在实体、值对象和聚合上。领域服务只串联这些对象、资源库和防腐层。应用服务只编排用例。跨聚合用标识引用，一次事务只改一个聚合；跨上下文的模型经防腐层翻译。
-  在代码风格是 DDD、要按领域驱动设计分模块或包、要写聚合、实体、值对象、领域服务、仓储或防腐层，或者用户运行 /ddd-style 时使用。
-  Use when the code style is DDD, when splitting modules or packages by domain-driven design, when writing aggregates, entities, value objects, domain services, repositories, or anticorruption layers, or when the user runs /ddd-style.
+  按 DDD 写代码。项目目录是 interfaces、application，以及每个限界上下文一套 domain、service、repo、facade。业务规则写在实体、值对象和聚合上。领域服务只串联这些对象、资源库和防腐层。应用服务只编排用例。跨聚合用标识引用，一次事务只改一个聚合；跨上下文的模型经防腐层翻译。
+  在代码风格是 DDD、要按领域驱动设计分模块或包、要定项目目录或代码架构、要写聚合、实体、值对象、领域服务、仓储或防腐层，或者用户运行 /ddd-style 时使用。
+  Use when the code style is DDD, when splitting modules or packages by domain-driven design, when laying out project directories, when writing aggregates, entities, value objects, domain services, repositories, or anticorruption layers, or when the user runs /ddd-style.
 ---
 
 # 按 DDD 写代码
 
 写代码或改代码、并且代码风格是 DDD 时，按这里摆放代码，把业务规则写进领域对象。
 
-项目里已经有对应目录时，沿用项目的名字，把下面的职责放进去。没有时按这里建。
+项目里已经有对应目录时，沿用项目的名字，把同一类代码放进对应的那一级。没有时按这里建。
+
+## 目录
+
+一个限界上下文一个目录，目录名用通用语言里的业务词。每个上下文各有一棵下面的子目录。用包的语言，把每一级做成包。
+
+```
+interfaces/                      接入。协议，以及进出的传输对象
+application/                     应用服务
+<上下文>/
+  domain/
+    aggregate/                   聚合根，以及这个聚合里的实体
+    valobj/                      值对象
+  service/                       领域服务的接口
+    impl/                        领域服务的实现
+  repo/
+    repository/                  仓储的实现
+    dao/                         数据库访问
+      po/                        持久化对象
+    cache/                       缓存访问
+  facade/                        防腐层
+```
+
+仓储接口放在该上下文的 `domain/` 下，与 `aggregate`、`valobj` 并列。
+
+接入和应用只有一种进入方式、两边做的是同一件事时，`interfaces` 和 `application` 合成一个目录。
 
 ## 模块
 
-按业务语义划分限界上下文。一个限界上下文一个模块。模块名用通用语言里的业务词。同一个上下文里，同一个词只表达一个意思。
-
-模块里面放这些部分：
-
-- 领域对象：聚合根、实体、值对象
-- 领域服务
-- 资源库：只管理聚合根。其下再放持久化对象、数据库访问、缓存访问
-- 防腐层：访问外部上下文
-- 应用服务：编排一个用例
-- 接入：协议和出入参
-
-接入和用例只有一种进入方式、两边做的是同一件事时，合成一层。
+按业务语义划分限界上下文。同一个上下文里，同一个词只表达一个意思。
 
 核心域写成完整的领域对象。通用域用现成实现，不另做一套领域模型。
 
@@ -70,8 +84,6 @@ description: >
 一个聚合根一个仓储。仓储负责这个聚合的取出和保存，屏蔽数据库、分布式缓存和本地缓存的差别。缓存的读取和更新写在仓储里。
 
 仓储外面是领域对象，里面用持久化对象访问存储。值对象为了落库单独建表而有的标识，不暴露到仓储外面。
-
-仓储接口和领域对象放在一起。访问数据库和缓存的实现放在资源库的实现侧。
 
 ## 防腐层
 
