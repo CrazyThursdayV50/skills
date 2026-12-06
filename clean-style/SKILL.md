@@ -1,7 +1,7 @@
 ---
 name: clean-style
 description: >
-  按六边形架构写后端代码，也就是简洁架构里的端口与适配器。目录是 domain、application、infrastructure。入站是 HTTP、RPC、消息消费和定时任务，出站是数据库、消息发布和外部系统。源码依赖只指向内层。端口定义在 application，适配器实现在 infrastructure。跨边界只传简单数据，不把实体或数据库行传过边界。
+  按六边形架构写后端代码，也就是简洁架构里的端口与适配器。目录是 domain、application、infra。入站是 HTTP、RPC、消息消费和定时任务，出站是数据库、消息发布和外部系统。源码依赖只指向内层。端口定义在 application，适配器实现在 infra。跨边界只传简单数据，不把实体或数据库行传过边界。生成每一层目录时，在该目录下写 README.md 说明这一层。
   在代码风格是六边形、简洁架构、整洁架构或端口与适配器，要定后端项目目录或代码架构，要划定用例、实体、入站适配器、出站适配器或依赖方向，或者用户运行 /clean-style 时使用。
   Use when the code style is hexagonal, clean architecture, or ports and adapters, when laying out a backend's directories, when placing use cases, entities, inbound or outbound adapters, or dependency direction, or when the user runs /clean-style.
 ---
@@ -14,26 +14,64 @@ description: >
 
 ## 目录
 
-这是后端服务的目录，不放页面、展示器和视图模型。从外到内是基础设施、用例、领域。多出来的层仍然只依赖更靠内的层。
+这是后端服务的目录，不放页面、展示器和视图模型。从外到内是 `infra`、用例、领域模型。多出来的层仍然只依赖更靠内的层。
+
+生成 `domain`、`application`、`infra` 时，各自目录下写一份 `README.md`。正文用下面对应的那一份。子目录的说明写在这一层的 README 里。
 
 ```
 domain/
-  model/                         实体、值对象。可以是带方法的对象，也可以是一组数据结构和函数
+  model/                         实体、值对象
   event/                         领域事件
 application/
   port/
-    inbound/                     入站端口。一个用例一个接口，以及这个用例的入参和出参
-    outbound/                    出站端口。仓储、外部系统、消息发送。名字用领域要的能力，不用数据库或供应商的名字
-  service/                       用例实现。实现入站端口，调用领域对象和出站端口
-infrastructure/
+    inbound/                     入站端口
+    outbound/                    出站端口
+  service/                       用例实现
+infra/
   adapter/
-    inbound/                     入站适配器：HTTP、RPC、消息消费、定时任务。只做协议转换和委派
-    outbound/                    出站适配器：仓储实现、外部系统客户端、消息发布。SQL 写在仓储实现里
-  persistence/                   持久化模型。和领域对象分开
-  config/                        依赖组装和框架配置。只有这里同时知道各层的具体类型
+    inbound/                     入站适配器
+    outbound/                    出站适配器
+  persistence/                   持久化模型
+  config/                        依赖组装和框架配置
 ```
 
-越往内，策略越高、越抽象。越往外，细节越具体。`application/service` 放这个用例的规则，并调用 `domain/model` 上的关键业务规则。用例的细节变了，改 `application`。协议、数据库或外部系统变了，只改 `infrastructure`。
+越往内，策略越高、越抽象。越往外，细节越具体。用例的细节变了，改 `application`。协议、数据库或外部系统变了，只改 `infra`。
+
+### domain/README.md
+
+```markdown
+# domain
+
+这一层是最内圈的模型。
+
+- `model`：实体和值对象。可以是带方法的对象，也可以是一组数据结构和函数。关键业务规则写在这里。
+- `event`：领域里已经发生的事实。
+```
+
+### application/README.md
+
+```markdown
+# application
+
+这一层是用例。
+
+- `port/inbound`：入站端口。一个用例一个接口，以及这个用例的入参和出参。
+- `port/outbound`：出站端口。仓储、外部系统、消息发送。名字用模型要的能力，不用数据库或供应商的名字。
+- `service`：用例实现。实现入站端口，取出领域对象并调用它的规则，再经出站端口保存。
+```
+
+### infra/README.md
+
+```markdown
+# infra
+
+这一层是技术实现，实现 `application` 里的端口。
+
+- `adapter/inbound`：HTTP、RPC、消息消费、定时任务。只做协议转换和委派，把入参交给入站端口，把出参写成响应。
+- `adapter/outbound`：仓储实现、外部系统客户端、消息发布。SQL 写在仓储实现里。持久化模型和领域对象的转换也在这里。
+- `persistence`：持久化模型，和 `domain/model` 分开。
+- `config`：依赖组装和框架配置。只有这里同时知道各层的具体类型。
+```
 
 ## 依赖
 
@@ -41,7 +79,7 @@ infrastructure/
 
 内层不使用外层的数据格式。框架生成的类型留在外层。外层的变更不导致内层改代码。
 
-控制流从入站适配器进用例，用例再调用出站端口。源码依赖仍然向内。用例要访问数据库、消息或外部系统时，调用 `application/port/outbound` 里的接口，由 `infrastructure/adapter/outbound` 实现。每个边界都这样跨。
+控制流从入站适配器进用例，用例再调用出站端口。源码依赖仍然向内。用例要访问数据库、消息或外部系统时，调用 `application/port/outbound` 里的接口，由 `infra/adapter/outbound` 实现。每个边界都这样跨。
 
 ## 跨边界的数据
 
