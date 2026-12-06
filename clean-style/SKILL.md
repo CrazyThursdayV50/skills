@@ -1,9 +1,9 @@
 ---
-name: hexagonal-style
+name: clean-style
 description: >
   按六边形架构写代码，也就是简洁架构里的端口与适配器。业务实体和用例在内层，控制器、展示器、数据库和框架在外层。源码依赖只指向内层。内层不出现外层的名字和数据格式。跨边界用内层定义的端口，只传简单数据，不把实体或数据库行传过边界。
-  在代码风格是六边形、简洁架构、整洁架构或端口与适配器，要划定用例、实体、适配器或依赖方向，或者用户运行 /hexagonal-style 时使用。
-  Use when the code style is hexagonal, clean architecture, or ports and adapters, when placing use cases, entities, adapters, or dependency direction, or when the user runs /hexagonal-style.
+  在代码风格是六边形、简洁架构、整洁架构或端口与适配器，要划定用例、实体、适配器或依赖方向，或者用户运行 /clean-style 时使用。
+  Use when the code style is hexagonal, clean architecture, or ports and adapters, when placing use cases, entities, adapters, or dependency direction, or when the user runs /clean-style.
 ---
 
 # 按六边形架构写代码
