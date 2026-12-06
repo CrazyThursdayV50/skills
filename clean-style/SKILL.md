@@ -1,9 +1,9 @@
 ---
 name: clean-style
 description: >
-  按六边形架构写代码，也就是简洁架构里的端口与适配器。项目目录从外到内是 frameworks、adapters、usecases、entities。源码依赖只指向内层。内层不出现外层的名字和数据格式。跨边界用内层定义的端口，只传简单数据，不把实体或数据库行传过边界。
-  在代码风格是六边形、简洁架构、整洁架构或端口与适配器，要定项目目录或代码架构、要划定用例、实体、适配器或依赖方向，或者用户运行 /clean-style 时使用。
-  Use when the code style is hexagonal, clean architecture, or ports and adapters, when laying out project directories, when placing use cases, entities, adapters, or dependency direction, or when the user runs /clean-style.
+  按六边形架构写后端代码，也就是简洁架构里的端口与适配器。目录是 domain、application、infrastructure。入站是 HTTP、RPC、消息消费和定时任务，出站是数据库、消息发布和外部系统。源码依赖只指向内层。端口定义在 application，适配器实现在 infrastructure。跨边界只传简单数据，不把实体或数据库行传过边界。
+  在代码风格是六边形、简洁架构、整洁架构或端口与适配器，要定后端项目目录或代码架构，要划定用例、实体、入站适配器、出站适配器或依赖方向，或者用户运行 /clean-style 时使用。
+  Use when the code style is hexagonal, clean architecture, or ports and adapters, when laying out a backend's directories, when placing use cases, entities, inbound or outbound adapters, or dependency direction, or when the user runs /clean-style.
 ---
 
 # 按六边形架构写代码
@@ -14,23 +14,26 @@ description: >
 
 ## 目录
 
-从外到内按下面的目录建。层数可以多于这四层，多出来的层仍然只依赖更靠内的层。
+这是后端服务的目录，不放页面、展示器和视图模型。从外到内是基础设施、用例、领域。多出来的层仍然只依赖更靠内的层。
 
 ```
-frameworks/                      Web、数据库驱动，以及把请求交到控制器的黏合代码
-adapters/
-  controllers/                   控制器
-  presenters/                    展示器，以及视图模型
-  views/                         视图
-  database/                      数据访问接口的实现。SQL 写在这里
-  <外部服务名>/                  这个外部服务的适配器
-usecases/                        用例。输入端口、输出端口、数据访问接口和对应的用例放在一起
-entities/                        业务实体
+domain/
+  model/                         实体、值对象。可以是带方法的对象，也可以是一组数据结构和函数
+  event/                         领域事件
+application/
+  port/
+    inbound/                     入站端口。一个用例一个接口，以及这个用例的入参和出参
+    outbound/                    出站端口。仓储、外部系统、消息发送。名字用领域要的能力，不用数据库或供应商的名字
+  service/                       用例实现。实现入站端口，调用领域对象和出站端口
+infrastructure/
+  adapter/
+    inbound/                     入站适配器：HTTP、RPC、消息消费、定时任务。只做协议转换和委派
+    outbound/                    出站适配器：仓储实现、外部系统客户端、消息发布。SQL 写在仓储实现里
+  persistence/                   持久化模型。和领域对象分开
+  config/                        依赖组装和框架配置。只有这里同时知道各层的具体类型
 ```
 
-越往内，策略越高、越抽象。越往外，细节越具体。`usecases` 放这个应用场景下的业务规则，并调用实体上的关键业务规则。`entities` 是最通用的那一层，可以是带方法的对象，也可以是一组数据结构和函数。
-
-用例的细节变了，改 `usecases`。页面怎么跳、安全怎么做、某个应用的操作怎么变，都不改 `entities`。
+越往内，策略越高、越抽象。越往外，细节越具体。`application/service` 放这个用例的规则，并调用 `domain/model` 上的关键业务规则。用例的细节变了，改 `application`。协议、数据库或外部系统变了，只改 `infrastructure`。
 
 ## 依赖
 
@@ -38,7 +41,7 @@ entities/                        业务实体
 
 内层不使用外层的数据格式。框架生成的类型留在外层。外层的变更不导致内层改代码。
 
-控制流可以从控制器进用例，再进展示器。源码依赖仍然向内。控制流向外、依赖必须向内时，内层定义接口，外层实现它。用例要把结果交给展示器时，调用内层的输出端口，展示器在外层实现这个端口。每个边界都这样跨。
+控制流从入站适配器进用例，用例再调用出站端口。源码依赖仍然向内。用例要访问数据库、消息或外部系统时，调用 `application/port/outbound` 里的接口，由 `infrastructure/adapter/outbound` 实现。每个边界都这样跨。
 
 ## 跨边界的数据
 
@@ -48,10 +51,8 @@ entities/                        业务实体
 
 ## 一个请求怎么走
 
-控制器把输入装成一个普通对象，经输入端口交给用例。
+入站适配器把协议里的输入装成用例的入参，调用入站端口。
 
-用例解析这份数据，调用实体上的规则。要读写持久化时，用例只依赖内层的数据访问接口。这个接口的数据库实现在外层。
+用例实现解析这份入参，经出站端口取出领域对象，调用领域对象上的规则，再经出站端口保存。持久化模型和领域对象的转换发生在出站适配器。
 
-用例做完后，把结果装成另一个普通对象，经输出端口交给展示器。
-
-展示器把结果收成视图模型，内容是字符串和开关。日期、金额的展示格式在展示器里做好。视图只把视图模型填到界面上。
+用例返回出参。入站适配器把出参写成协议的响应。协议要求的字段格式在入站适配器里做。
