@@ -1,7 +1,7 @@
 ---
 name: ddd-style
 description: >
-  按 DDD 写代码。项目目录是 interfaces、application，以及每个限界上下文一套 domain、service、repo、facade。业务规则写在实体、值对象和聚合上。领域服务只串联这些对象、资源库和防腐层。应用服务只编排用例。跨聚合用标识引用，一次事务只改一个聚合；跨上下文的模型经防腐层翻译。
+  按 DDD 写代码。一个限界上下文一套四层目录：interfaces、application、domain、infrastructure。domain 按聚合再分，仓储接口和领域规则在 domain，数据库、缓存、消息和外部系统的实现在 infrastructure。业务规则写在实体、值对象和聚合上。领域服务只串联这些对象和仓储接口。应用服务只编排用例。跨聚合用标识引用，一次事务只改一个聚合；跨上下文的模型经 infrastructure 里的防腐实现译进来。
   在代码风格是 DDD、要按领域驱动设计分模块或包、要定项目目录或代码架构、要写聚合、实体、值对象、领域服务、仓储或防腐层，或者用户运行 /ddd-style 时使用。
   Use when the code style is DDD, when splitting modules or packages by domain-driven design, when laying out project directories, when writing aggregates, entities, value objects, domain services, repositories, or anticorruption layers, or when the user runs /ddd-style.
 ---
@@ -14,28 +14,38 @@ description: >
 
 ## 目录
 
-一个限界上下文一个目录，目录名用通用语言里的业务词。每个上下文各有一棵下面的子目录。用包的语言，把每一级做成包。
+一个限界上下文一套下面的四层。四层可以是四个目录，也可以是四个模块。用包的语言，把每一级做成包。依赖只沿 `interfaces` → `application` → `domain` ← `infrastructure`。`domain` 不引用另外三层。
 
 ```
-interfaces/                      接入。协议，以及进出的传输对象
-application/                     应用服务
-<上下文>/
-  domain/
-    aggregate/                   聚合根，以及这个聚合里的实体
-    valobj/                      值对象
-  service/                       领域服务的接口
-    impl/                        领域服务的实现
-  repo/
-    repository/                  仓储的实现
+interfaces/
+  api/                           进入本系统的协议：HTTP、RPC。只解析协议并委派给应用服务
+  dto/                           请求和响应
+  assembler/                     传输对象和领域对象的转换
+application/
+  service/                       应用服务
+  command/                       写用例的入参
+  query/                         读用例的入参。没有单独的读模型时不建这个目录
+  event/                         事件的发布和订阅。事件对应的业务规则不写在这里
+domain/
+  <聚合>/
+    model/                       聚合根、实体、值对象
+    service/                     领域服务
+    repository/                  仓储接口
+    event/                       领域事件
+    factory/                     工厂。创建不复杂时不建，工厂方法留在聚合上
+  shared/                        本上下文里多个聚合共用的值对象
+infrastructure/
+  persistence/
+    repository/                  仓储实现
+    po/                          持久化对象
     dao/                         数据库访问
-      po/                        持久化对象
-    cache/                       缓存访问
-  facade/                        防腐层
+  cache/                         缓存客户端。缓存怎么读、怎么更新，写在仓储实现里
+  messaging/                     消息中间件的收发
+  external/                      外部上下文的防腐实现
+  config/                        技术配置，以及把基础设施的实现装配到领域声明的接口上
 ```
 
-仓储接口放在该上下文的 `domain/` 下，与 `aggregate`、`valobj` 并列。
-
-接入和应用只有一种进入方式、两边做的是同一件事时，`interfaces` 和 `application` 合成一个目录。
+传输对象和领域对象的转换只发生在 `interfaces/assembler`。领域对象和持久化对象的转换只发生在 `infrastructure/persistence`。接入和应用只有一种进入方式、两边做的是同一件事时，`interfaces` 并进 `application`。
 
 ## 模块
 
@@ -94,14 +104,6 @@ application/                     应用服务
 - 这处访问在本上下文里多处要用
 
 同一个外部上下文被本模块多处访问时，防腐层只写一处。
-
-## 数据怎么走
-
-进出本上下文用传输对象。领域内部用领域对象。仓储内部用持久化对象。
-
-传输对象和领域对象的转换发生在领域服务。领域对象和持久化对象的转换发生在仓储。
-
-接入只处理协议和数据格式。
 
 ## 领域事件
 
