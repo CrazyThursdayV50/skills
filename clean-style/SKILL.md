@@ -1,27 +1,36 @@
 ---
 name: clean-style
 description: >
-  按六边形架构写代码，也就是简洁架构里的端口与适配器。业务实体和用例在内层，控制器、展示器、数据库和框架在外层。源码依赖只指向内层。内层不出现外层的名字和数据格式。跨边界用内层定义的端口，只传简单数据，不把实体或数据库行传过边界。
-  在代码风格是六边形、简洁架构、整洁架构或端口与适配器，要划定用例、实体、适配器或依赖方向，或者用户运行 /clean-style 时使用。
-  Use when the code style is hexagonal, clean architecture, or ports and adapters, when placing use cases, entities, adapters, or dependency direction, or when the user runs /clean-style.
+  按六边形架构写代码，也就是简洁架构里的端口与适配器。项目目录从外到内是 frameworks、adapters、usecases、entities。源码依赖只指向内层。内层不出现外层的名字和数据格式。跨边界用内层定义的端口，只传简单数据，不把实体或数据库行传过边界。
+  在代码风格是六边形、简洁架构、整洁架构或端口与适配器，要定项目目录或代码架构、要划定用例、实体、适配器或依赖方向，或者用户运行 /clean-style 时使用。
+  Use when the code style is hexagonal, clean architecture, or ports and adapters, when laying out project directories, when placing use cases, entities, adapters, or dependency direction, or when the user runs /clean-style.
 ---
 
 # 按六边形架构写代码
 
 写代码或改代码、并且代码风格是六边形（端口与适配器、简洁架构）时，按下面的层次和依赖写。
 
-项目里已经有这些层次时，沿用项目的目录名，把职责放进去。没有时按这些角色建。层数可以多于四层。
+项目里已经有这些目录时，沿用项目的名字，把同一类代码放进对应的那一级。没有时按这里建。
 
-## 层次
+## 目录
 
-从外到内：
+从外到内按下面的目录建。层数可以多于这四层，多出来的层仍然只依赖更靠内的层。
 
-1. 框架与驱动。Web、数据库、框架放在这里。这一层只写把请求交到下一层的黏合代码。业务规则不写在这里。
-2. 接口适配器。在「用例和实体好用的形状」与「外部好用的形状」之间做转换。控制器、展示器、视图放在这里。SQL 只出现在这里负责数据库的那一部分。外部服务的数据译成用例要用的形状，也在这里做。
-3. 用例。这个应用场景下的业务规则。它安排数据如何进入实体、离开实体，并调用实体上的关键业务规则。用例的细节变了，改这一层。数据库、界面、框架变了，不改这一层。
-4. 业务实体。最通用的关键业务规则。可以是带方法的对象，也可以是一组数据结构和函数。页面怎么跳、安全怎么做、某个应用的操作怎么变，都不改这一层。
+```
+frameworks/                      Web、数据库驱动，以及把请求交到控制器的黏合代码
+adapters/
+  controllers/                   控制器
+  presenters/                    展示器，以及视图模型
+  views/                         视图
+  database/                      数据访问接口的实现。SQL 写在这里
+  <外部服务名>/                  这个外部服务的适配器
+usecases/                        用例。输入端口、输出端口、数据访问接口和对应的用例放在一起
+entities/                        业务实体
+```
 
-越往内，策略越高、越抽象。越往外，细节越具体。
+越往内，策略越高、越抽象。越往外，细节越具体。`usecases` 放这个应用场景下的业务规则，并调用实体上的关键业务规则。`entities` 是最通用的那一层，可以是带方法的对象，也可以是一组数据结构和函数。
+
+用例的细节变了，改 `usecases`。页面怎么跳、安全怎么做、某个应用的操作怎么变，都不改 `entities`。
 
 ## 依赖
 
