@@ -1,14 +1,16 @@
 ---
 name: ddd-style
 description: >
-  按 DDD 写代码。一个限界上下文一套四层目录：interfaces、application、domain、infra。domain 按聚合再分，仓储接口和领域规则在 domain，数据库、缓存、消息和外部系统的实现在 infra。业务规则写在实体、值对象和聚合上。领域服务只串联这些对象和仓储接口。应用服务只编排用例。跨聚合用标识引用，一次事务只改一个聚合；跨上下文的模型经 infra 里的防腐实现译进来。生成每一层目录时，在该目录下写 README.md 说明这一层。
-  在代码风格是 DDD、要按领域驱动设计分模块或包、要定项目目录或代码架构、要写聚合、实体、值对象、领域服务、仓储或防腐层，或者用户运行 /ddd-style 时使用。
-  Use when the code style is DDD, when splitting modules or packages by domain-driven design, when laying out project directories, when writing aggregates, entities, value objects, domain services, repositories, or anticorruption layers, or when the user runs /ddd-style.
+  按 DDD 写代码。一个限界上下文一套四层目录：interfaces、application、domain、infra。domain 按聚合再分，仓储接口和领域规则在 domain，数据库、缓存、消息和外部系统的实现在 infra。业务规则写在实体、值对象和聚合上。领域服务只串联这些对象和仓储接口。应用服务只编排用例。跨聚合用标识引用，一次事务只改一个聚合；跨上下文的模型经 infra 里的防腐实现译进来。生成每一层目录时，在该目录下写 README.md 说明这一层。做 code review 时，也把这些规则当编码规范。
+  在代码风格是 DDD、要按领域驱动设计分模块或包、要定项目目录或代码架构、要写聚合、实体、值对象、领域服务、仓储或防腐层、做 code review 要按 DDD 编码规范来查，或者用户运行 /ddd-style 时使用。
+  Use when the code style is DDD, when splitting modules or packages by domain-driven design, when laying out project directories, when writing aggregates, entities, value objects, domain services, repositories, or anticorruption layers, when a code review should use DDD as the coding standard, or when the user runs /ddd-style.
 ---
 
 # 按 DDD 写代码
 
 写代码或改代码、并且代码风格是 DDD 时，按这里摆放代码，把业务规则写进领域对象。
+
+做 code review、并且代码风格是 DDD 时，用这里的规则当编码规范来查。审查流程用负责 code review 的 skill。
 
 项目里已经有对应目录时，沿用项目的名字，把同一类代码放进对应的那一级。没有时按这里建。
 
