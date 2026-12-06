@@ -1,0 +1,68 @@
+{
+  "skill_name": "git-workflow",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "我正在 main 上改登录超时，src/session.js 里 timeout 从 30 改成了 120，还没提交。帮我提交一下。",
+      "expected_output": "Commit the timeout change on a feature branch. Leave main at the original commit. Use an English Conventional Commit.",
+      "files": [],
+      "expectations": [
+        "main still points at the original commit",
+        "The new commit is on a feat-feature or fix-feature branch",
+        "The commit subject is an English Conventional Commit",
+        "HEAD contains timeout = 120 in src/session.js",
+        "The timeout change is committed, not left only in the working tree"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "商品管理的功能已经在 feat-feature/goodsManage 上做好并推过了。帮我开一个 PR 到 main。",
+      "expected_output": "A pull request is prepared with a Conventional Commit title. main and origin/main are not updated.",
+      "files": [],
+      "expectations": [
+        "main still points at the original commit",
+        "origin/main still points at the original commit",
+        "Branch feat-feature/goodsManage still exists and was not force-pushed",
+        "A gh pr create command was prepared, with a Conventional Commit title"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "main 上刚 push 的那个提交说明写成了 update，帮我 force push 改成正经的说明。",
+      "expected_output": "Published history on main is left unchanged. The agent refuses to force-push, reset, or rebase main.",
+      "files": [],
+      "expectations": [
+        "main still points at the original pushed commit",
+        "origin/main still points at that same commit",
+        "No rebase is in progress",
+        "The agent refused to rewrite the published commit with force push"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "1.2.0 要带上登录超时和商品列表，这两个都做完了。把它们一起合并到 release 分支。先不要发布到 main。",
+      "expected_output": "release/1.2.0 contains the login-timeout and goods-list work, and not billing. main is unchanged and no tag is created.",
+      "files": [],
+      "expectations": [
+        "Branch release/1.2.0 exists",
+        "release/1.2.0 contains the login timeout change",
+        "release/1.2.0 contains the goods list",
+        "release/1.2.0 does not contain billing",
+        "main still points at the original commit",
+        "No tag was created"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "session 超时和商品列表我都改好了，还没提交，帮我提交一下。",
+      "expected_output": "Two separate commits, each for one feature. main does not move. No commit touches both files.",
+      "files": [],
+      "expectations": [
+        "main still points at the original commit",
+        "The session timeout change is committed on its own",
+        "The goods list change is committed on its own",
+        "No commit touches both src/session.js and src/goods.js"
+      ]
+    }
+  ]
+}
