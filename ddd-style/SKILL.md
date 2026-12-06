@@ -1,7 +1,7 @@
 ---
 name: ddd-style
 description: >
-  按 DDD 写代码。一个限界上下文一套四层目录：interfaces、application、domain、infrastructure。domain 按聚合再分，仓储接口和领域规则在 domain，数据库、缓存、消息和外部系统的实现在 infrastructure。业务规则写在实体、值对象和聚合上。领域服务只串联这些对象和仓储接口。应用服务只编排用例。跨聚合用标识引用，一次事务只改一个聚合；跨上下文的模型经 infrastructure 里的防腐实现译进来。
+  按 DDD 写代码。一个限界上下文一套四层目录：interfaces、application、domain、infra。domain 按聚合再分，仓储接口和领域规则在 domain，数据库、缓存、消息和外部系统的实现在 infra。业务规则写在实体、值对象和聚合上。领域服务只串联这些对象和仓储接口。应用服务只编排用例。跨聚合用标识引用，一次事务只改一个聚合；跨上下文的模型经 infra 里的防腐实现译进来。生成每一层目录时，在该目录下写 README.md 说明这一层。
   在代码风格是 DDD、要按领域驱动设计分模块或包、要定项目目录或代码架构、要写聚合、实体、值对象、领域服务、仓储或防腐层，或者用户运行 /ddd-style 时使用。
   Use when the code style is DDD, when splitting modules or packages by domain-driven design, when laying out project directories, when writing aggregates, entities, value objects, domain services, repositories, or anticorruption layers, or when the user runs /ddd-style.
 ---
@@ -14,38 +14,98 @@ description: >
 
 ## 目录
 
-一个限界上下文一套下面的四层。四层可以是四个目录，也可以是四个模块。用包的语言，把每一级做成包。依赖只沿 `interfaces` → `application` → `domain` ← `infrastructure`。`domain` 不引用另外三层。
+一个限界上下文一套下面的四层。四层可以是四个目录，也可以是四个模块。用包的语言，把每一级做成包。依赖只沿 `interfaces` → `application` → `domain` ← `infra`。`domain` 不引用另外三层。
+
+生成 `interfaces`、`application`、`domain`、`infra` 时，各自目录下写一份 `README.md`。正文用下面对应的那一份。子目录的说明写在这一层的 README 里。
 
 ```
 interfaces/
-  api/                           进入本系统的协议：HTTP、RPC。只解析协议并委派给应用服务
+  api/                           进入本系统的协议：HTTP、RPC
   dto/                           请求和响应
   assembler/                     传输对象和领域对象的转换
 application/
   service/                       应用服务
   command/                       写用例的入参
-  query/                         读用例的入参。没有单独的读模型时不建这个目录
-  event/                         事件的发布和订阅。事件对应的业务规则不写在这里
+  query/                         读用例的入参
+  event/                         事件的发布和订阅
 domain/
   <聚合>/
     model/                       聚合根、实体、值对象
     service/                     领域服务
     repository/                  仓储接口
     event/                       领域事件
-    factory/                     工厂。创建不复杂时不建，工厂方法留在聚合上
+    factory/                     工厂
   shared/                        本上下文里多个聚合共用的值对象
-infrastructure/
+infra/
   persistence/
     repository/                  仓储实现
     po/                          持久化对象
     dao/                         数据库访问
-  cache/                         缓存客户端。缓存怎么读、怎么更新，写在仓储实现里
+  cache/                         缓存客户端
   messaging/                     消息中间件的收发
   external/                      外部上下文的防腐实现
-  config/                        技术配置，以及把基础设施的实现装配到领域声明的接口上
+  config/                        技术配置和依赖装配
 ```
 
-传输对象和领域对象的转换只发生在 `interfaces/assembler`。领域对象和持久化对象的转换只发生在 `infrastructure/persistence`。接入和应用只有一种进入方式、两边做的是同一件事时，`interfaces` 并进 `application`。
+接入和应用只有一种进入方式、两边做的是同一件事时，`interfaces` 并进 `application`，README 也合成一份。
+
+### interfaces/README.md
+
+```markdown
+# interfaces
+
+这一层是进入本上下文的协议。
+
+- `api`：HTTP、RPC。只解析协议，把请求交给应用服务。
+- `dto`：请求和响应，只有数据。
+- `assembler`：传输对象和领域对象的互相转换只在这里做。
+```
+
+### application/README.md
+
+```markdown
+# application
+
+这一层编排用例。
+
+- `service`：一个用例一个应用服务。确认谁在做、有没有功能权限，按顺序调用领域服务，然后组装返回。
+- `command`：写用例的入参。
+- `query`：读用例的入参。没有单独的读模型时不建这个目录。
+- `event`：领域事件的发布和订阅。事件对应的业务规则在 `domain`。
+```
+
+### domain/README.md
+
+```markdown
+# domain
+
+这一层是业务规则。不引用 `interfaces`、`application`、`infra`。
+
+每个聚合一个目录：
+
+- `model`：聚合根、实体、值对象。数据和改这些数据的行为放在一起。
+- `service`：领域服务。一件事不属于单个实体或值对象时放这里，只做串联。
+- `repository`：仓储接口。一个聚合根一个接口。
+- `event`：领域事件，表示已经发生的事实。
+- `factory`：创建过程复杂时的工厂。不复杂时不建这个目录，工厂方法留在聚合上。
+- `shared`：本上下文里多个聚合共用的值对象，放在 `domain/shared`。
+```
+
+### infra/README.md
+
+```markdown
+# infra
+
+这一层是技术实现，实现 `domain` 里声明的接口。
+
+- `persistence/repository`：仓储实现。
+- `persistence/po`：持久化对象。
+- `persistence/dao`：数据库访问。领域对象和持久化对象的转换只在 `persistence`。
+- `cache`：缓存客户端。缓存怎么读、怎么更新，写在仓储实现里。
+- `messaging`：消息中间件的收发。
+- `external`：外部上下文的防腐实现，把外部模型译成本上下文的对象。
+- `config`：技术配置，以及把本层的实现装配到 `domain` 声明的接口上。
+```
 
 ## 模块
 
