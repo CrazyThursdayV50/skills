@@ -45,7 +45,7 @@ Review 不在一轮之后结束。多个维度各自得出结论，重点清单�
 - 哪些项未发现问题
 - 最终是否建议通过。能不能建议通过，按「测试」第 6 条。
 
-综合结论给出之后，按「怎么写结果」把它写成 HTML 文档，好让引用的代码渲染出来。
+综合结论给出之后，按「怎么写结果」把它写成 HTML 文档，好让引用的代码渲染出来。输出 HTML 时，优先使用已安装的 `guizang-ppt-skill`（https://github.com/op7418/guizang-ppt-skill）。还没安装就先安装，再写页面。
 
 项目有自己的 code review 路径，文档放在那里。没有的话，放在项目根目录的 `code-review/` 下面。文件名是 `年月日期-序号-from commit hash-to commit hash.html`。同一天已有文档时，序号往后排。
 
