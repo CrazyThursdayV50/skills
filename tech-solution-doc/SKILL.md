@@ -14,7 +14,7 @@ description: >
 
 前端方案和后端方案分开写，一次写一种。系统已经在跑，只写这次改什么、影响哪些上下游、新旧如何并存、怎样撤回，不另写一套从零开始的总体设计。
 
-文件放在项目已有的技术文档目录。没有这个目录时，按负责编写代码的 skill 里对技术文档的约定来放。文档用 HTML，方便画架构和时序。输出 HTML 时，优先使用已安装的 `frontend-slides`（https://github.com/zarazhangrui/frontend-slides）。还没安装就先安装，再写页面。
+文件放在项目已有的技术文档目录。没有这个目录时，按负责编写代码的 skill 里对技术文档的约定来放。文档用 HTML，方便画架构和时序。输出 HTML 时，优先使用已安装的 `guizang-ppt-skill`（https://github.com/op7418/guizang-ppt-skill）。还没安装就先安装，再写页面。
 
 ## 动笔之前
 
