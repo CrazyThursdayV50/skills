@@ -1,5 +1,5 @@
 ---
-name: git-workflow
+name: c-workflow-git
 description: >
   如果正在使用 git 进行版本管理，或者需要使用 git 来进行版本管理，都按照本 skill 来做。
   If git is already being used for version management, or git is needed for version management, follow this skill.
@@ -154,9 +154,9 @@ EOF
 
 公共分支包括生产分支、release 分支，以及别人也在用的需求分支。这些分支的历史只能往前。
 
-用户明确要求改写已有提交的作者或提交者姓名、邮箱时，按 git-author skill 做。不要自己写 filter-branch，也不要为此改 git config。
+用户明确要求改写已有提交的作者或提交者姓名、邮箱时，按 c-tool-change-git-author skill 做。不要自己写 filter-branch，也不要为此改 git config。
 
-- 不要 `git push -f`，也不要 `--force-with-lease`。用户明确要求把已经改写作者的分支更新到远程时，按 git-author skill 做
+- 不要 `git push -f`，也不要 `--force-with-lease`。用户明确要求把已经改写作者的分支更新到远程时，按 c-tool-change-git-author skill 做
 - 不要 rebase
 - 不要用 `git reset` 回滚。要撤掉改动就 `git revert`，可以是一个提交，也可以是一段范围
 

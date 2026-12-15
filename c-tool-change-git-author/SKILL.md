@@ -1,5 +1,5 @@
 ---
-name: git-author
+name: c-tool-change-git-author
 description: >
   Rewrite the author and committer name and email on existing git commits with
   the rename.sh script in this skill. Use this skill whenever the user wants

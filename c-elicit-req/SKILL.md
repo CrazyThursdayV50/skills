@@ -1,9 +1,9 @@
 ---
-name: ask-requirements
+name: c-elicit-req
 description: >
   通过对话向提出需求的人问清楚真实需求是什么。对方说的往往是做法而不是问题。先问目标和场景，再问细节和约束，按「为什么、怎么用、底线在哪」三层提问，复述确认后用任务故事说出来。任务规格书留下完整的五件事，口头和短描述不用它。
-  在要问清楚真实需求、对方只给了做法或功能、需求还有缺口、要写成任务故事或任务规格书、或者用户运行 /ask-requirements 时使用。
-  Use when drawing out the real requirement by asking, when a request is only a solution or a feature, when the requirement is still incomplete, when stating a job story or job spec, or when the user runs /ask-requirements.
+  在要问清楚真实需求、对方只给了做法或功能、需求还有缺口、要写成任务故事或任务规格书、或者用户运行 /c-elicit-req 时使用。
+  Use when drawing out the real requirement by asking, when a request is only a solution or a feature, when the requirement is still incomplete, when stating a job story or job spec, or when the user runs /c-elicit-req.
 ---
 
 # 问清楚真实需求

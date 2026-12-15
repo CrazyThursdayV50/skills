@@ -1,16 +1,16 @@
 ---
-name: ask-tech-solution
+name: c-elicit-tech
 description: >
-  通过对话向对方问清楚期望的技术方案是什么样。只问技术方案，不问需求。需求没说清时用 ask-requirements。前端方案和后端方案分开问，一次只问一种。前端问技术目标、流程、设计、页面跳转、组件交互、给前端的接口和上线。后端问技术目标、流程、设计、状态机、存储、服务、治理、接口和上线。复述确认后按种类分开说出来。不编问题，也不替对方补方案。
-  在要问清楚技术方案、前端方案或后端方案、页面跳转或组件交互、方案还有缺口、架构或技术栈或中间件或存储或接口或上线方式还不明确、或者用户运行 /ask-tech-solution 时使用。
-  Use when drawing out the expected frontend or backend technical solution by asking, when the technical solution is still incomplete, when page flow, component interaction, architecture, stack, middleware, storage, API, or rollout is unclear, or when the user runs /ask-tech-solution. Do not use it to draw out the requirement.
+  通过对话向对方问清楚期望的技术方案是什么样。只问技术方案，不问需求。需求没说清时用 c-elicit-req。前端方案和后端方案分开问，一次只问一种。前端问技术目标、流程、设计、页面跳转、组件交互、给前端的接口和上线。后端问技术目标、流程、设计、状态机、存储、服务、治理、接口和上线。复述确认后按种类分开说出来。不编问题，也不替对方补方案。
+  在要问清楚技术方案、前端方案或后端方案、页面跳转或组件交互、方案还有缺口、架构或技术栈或中间件或存储或接口或上线方式还不明确、或者用户运行 /c-elicit-tech 时使用。
+  Use when drawing out the expected frontend or backend technical solution by asking, when the technical solution is still incomplete, when page flow, component interaction, architecture, stack, middleware, storage, API, or rollout is unclear, or when the user runs /c-elicit-tech. Do not use it to draw out the requirement.
 ---
 
 # 问清楚技术方案
 
 通过对话，从对方嘴里弄清楚对方期望的技术方案是什么样。只问技术方案。
 
-需求没说清，先用 ask-requirements。不要在这里问需求。
+需求没说清，先用 c-elicit-req。不要在这里问需求。
 
 方案记下怎么实现，方便以后迭代。方案要给关联系统、前端、测试、产品和其他维护的人看，有时也要给负责的人看，用来对齐工作量、风险和调用怎么走。设计先于编码。忽略前期设计，后面的开发和维护都会被拉长。
 
@@ -20,7 +20,7 @@ description: >
 
 先拿到三件事，再进入其中一章：
 
-1. 对方已经说清的需求或技术改造，用原话。没说清就改用 ask-requirements，不要在这里追问。
+1. 对方已经说清的需求或技术改造，用原话。没说清就改用 c-elicit-req，不要在这里追问。
 2. 这是没有历史包袱的新系统，还是在已经在跑、耦合较高的系统上加功能。
 3. 要前端方案、后端方案，还是两种都要。
 

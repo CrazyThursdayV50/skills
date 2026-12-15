@@ -1,9 +1,9 @@
 ---
-name: tech-solution-doc
+name: c-author-tech
 description: >
   写技术方案文档。第一页写结论，正文按固定骨架写目标、约束、方案对比、选定做法、图、契约、上线和未决问题，每节给了表格的列和好例、坏例。方案对比必须包含维持现状，撤回写成能执行的步骤。文档写怎么实现、为什么是这个、失败和回滚怎样，需求放在需求文档里。
-  在要写技术方案、技术设计文档、设计文档、架构方案，或者用户运行 /tech-solution-doc 时使用。
-  Use when writing a technical solution document, a technical design document, or an architecture proposal, or when the user runs /tech-solution-doc.
+  在要写技术方案、技术设计文档、设计文档、架构方案，或者用户运行 /c-author-tech 时使用。
+  Use when writing a technical solution document, a technical design document, or an architecture proposal, or when the user runs /c-author-tech.
 ---
 
 # 写技术方案文档

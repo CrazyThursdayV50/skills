@@ -1,9 +1,9 @@
 ---
-name: code-review
+name: c-code-review
 description: >
   Code Review 流程。当用户说「CR」「code review」「代码审查」「review 代码」时触发：先读需求文档和技术文档，理解需求和技术方案，再按本 skill 的维度整理重点清单和轮次；每轮开始时说明第几轮、还剩几轮，每轮只 review 一个点并写下结论，清单全部有结论后再综合成最终结论，并写成 HTML 文档。Review 不在一轮之后结束。问题分级 Must-fix / Suggestion。审查开始前，代码必须已经提交。
-  在做 code review、审查代码、要按多轮清单给出审查结果并写成 HTML，或者用户运行 /code-review 时使用。
-  Use when reviewing code, when the user says CR, code review, or review the code, when a multi-round checklist should cover one review point per round and end in Must-fix and Suggestion findings written to an HTML file, or when the user runs /code-review.
+  在做 code review、审查代码、要按多轮清单给出审查结果并写成 HTML，或者用户运行 /c-code-review 时使用。
+  Use when reviewing code, when the user says CR, code review, or review the code, when a multi-round checklist should cover one review point per round and end in Must-fix and Suggestion findings written to an HTML file, or when the user runs /c-code-review.
 ---
 
 # Code Review
@@ -89,7 +89,7 @@ Review 不在一轮之后结束。多个维度各自得出结论，重点清单�
 
 1. 编程语言的规范，以及编程技巧。
 2. 代码里用到的其他组件的规范和技巧，例如 MySQL、Kafka、Redis。
-3. 代码架构、结构、逻辑的规范或技巧，例如 DDD、简洁架构、SOLID 原则。SOLID 用 coding-solid。DDD、简洁架构用对应的 skill。
+3. 代码架构、结构、逻辑的规范或技巧，例如 DDD、简洁架构、SOLID 原则。SOLID 用 c-rule-code-solid。DDD、简洁架构用对应的 skill。
 4. 用户还关心的其他点。问用户要补充什么。用户没说的，不要补上。
 
 下面这些仍然要看：

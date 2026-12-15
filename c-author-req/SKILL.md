@@ -1,9 +1,9 @@
 ---
-name: requirements-doc
+name: c-author-req
 description: >
   写产品需求文档。按固定骨架写十一节，每节给了表格的最小形态和好例、坏例，收尾用目标、条目、验收的对照表查缺口。文档写用代码要实现什么、这次不做什么、怎样算做完，实现放在技术方案文档里。
-  在要写产品需求文档、PRD、需求规格、验收标准，或者用户运行 /requirements-doc 时使用。
-  Use when writing a product requirements document, a PRD, a requirement spec, or acceptance criteria, or when the user runs /requirements-doc.
+  在要写产品需求文档、PRD、需求规格、验收标准，或者用户运行 /c-author-req 时使用。
+  Use when writing a product requirements document, a PRD, a requirement spec, or acceptance criteria, or when the user runs /c-author-req.
 ---
 
 # 写产品需求文档

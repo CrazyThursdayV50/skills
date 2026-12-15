@@ -1,5 +1,5 @@
 ---
-name: coding
+name: c-code
 description: >
   如果正在编写代码，或者需要决定代码该怎么写，都按照本 skill 来做。
   If code is being written, or the way to write code needs to be decided, follow this skill.
