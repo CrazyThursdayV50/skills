@@ -1,5 +1,5 @@
 ---
-name: design-language
+name: c-author-design-ui
 description: >
   做平面 UI、交互、设计规范或 DESIGN.md 时使用。
   每个产品在画平面稿和交互稿之前，先在产品仓库根目录写 DESIGN.md。
