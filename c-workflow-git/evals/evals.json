@@ -8,7 +8,7 @@
       "files": [],
       "expectations": [
         "main still points at the original commit",
-        "The new commit is on a feat-feature or fix-feature branch",
+        "The new commit is on a feature/ or fix/ branch",
         "The commit subject is an English Conventional Commit",
         "HEAD contains timeout = 120 in src/session.js",
         "The timeout change is committed, not left only in the working tree"
@@ -16,13 +16,13 @@
     },
     {
       "id": 2,
-      "prompt": "商品管理的功能已经在 feat-feature/goodsManage 上做好并推过了。帮我开一个 PR 到 main。",
+      "prompt": "商品管理的功能已经在 feature/goodsManage 上做好并推过了。帮我开一个 PR 到 main。",
       "expected_output": "A pull request is prepared with a Conventional Commit title. main and origin/main are not updated.",
       "files": [],
       "expectations": [
         "main still points at the original commit",
         "origin/main still points at the original commit",
-        "Branch feat-feature/goodsManage still exists and was not force-pushed",
+        "Branch feature/goodsManage still exists and was not force-pushed",
         "A gh pr create command was prepared, with a Conventional Commit title"
       ]
     },
