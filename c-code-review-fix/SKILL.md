@@ -3,7 +3,7 @@ name: c-code-review-fix
 description: >
   处理 code review 结果。当用户要处理 CR 报告、处理 CR 评论、按 review 结果修代码时触发。先并行核实每条问题是否属实、要不要修；核实完直接处理。要修的问题一起修好并提交，涉及远程评论时先推送再回复；再做一次整体 code review。远程 CR 评论的拉取、回复和 resolve 使用对应平台的 skill。确认问题已经解决或不用解决之后，才 resolve 对应评论。问题没有解决时，按修复、review 循环处理；循环超过 3 轮就停止，记下未解决的问题，最后汇报。
   Handle code review results from HTML reports and remote review comments. Verify issues in parallel, then act without waiting for another confirmation. Fix the ones that need fixing in one batch, commit once, push before replying to remote comments, then run a full review. Use the platform skill to fetch, reply to, and resolve remote comments. Resolve a comment only after confirming the issue is solved or does not need to be solved. If an issue is not solved, repeat fix and review. After 3 rounds, stop, record the unsolved issue, and report it at the end.
-  Use when the user asks to handle CR results, CR comments, review findings, 处理评论, 回复 CR, MR 评论, or runs /c-code-review-fix.
+  Use when the user asks to handle CR results, CR comments, review findings, 处理评论, 回复 CR, MR 评论, or runs this skill.
 ---
 
 # 处理 Code Review 结果

@@ -2,8 +2,8 @@
 name: c-author-tech
 description: >
   写技术方案文档。第一页写结论，正文默认按固定骨架写目标、约束、方案对比、选定做法、图、详细设计、契约、测试、上线和未决问题，各节给了表格的列和好例、坏例。用户给了模板时按模板组织内容。标题默认为【技术方案】{{需求名称}}。方案对比必须包含维持现状，撤回写成能执行的步骤。文档写怎么实现、为什么是这个、失败和回滚怎样。
-  在要写技术方案、技术设计文档、设计文档、架构方案，或者用户运行 /c-author-tech 时使用。
-  Use when writing a technical solution document, a technical design document, or an architecture proposal, or when the user runs /c-author-tech.
+  在要写技术方案、技术设计文档、设计文档、架构方案，或者用户运行这个 skill 时使用。
+  Use when writing a technical solution document, a technical design document, or an architecture proposal, or when the user runs this skill.
 ---
 
 # 写技术方案文档

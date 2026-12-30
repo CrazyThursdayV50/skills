@@ -2,8 +2,8 @@
 name: c-elicit-tech
 description: >
   通过对话向对方问清楚期望的技术方案是什么样。只问技术方案，不问需求。需求没说清时用负责把需求问清楚的 skill。本地有相关代码时先读代码，对方没有现成答案时给出推荐方案请对方确认。前端方案和后端方案分开问，一次只问一种。前端问技术目标、流程、设计、页面跳转、组件交互、给前端的接口和上线。后端问技术目标、流程、设计、状态机、存储、服务、治理、接口和上线。涉及基础组件或中间件时，对照本机相关 skill。和需求逐条比对、复述确认后按种类分开说出来。
-  在要问清楚技术方案、前端方案或后端方案、页面跳转或组件交互、方案还有缺口、架构或技术栈或中间件或存储或接口或上线方式还不明确、或者用户运行 /c-elicit-tech 时使用。
-  Use when drawing out the expected frontend or backend technical solution by asking, when the technical solution is still incomplete, when page flow, component interaction, architecture, stack, middleware, storage, API, or rollout is unclear, or when the user runs /c-elicit-tech. Do not use it to draw out the requirement.
+  在要问清楚技术方案、前端方案或后端方案、页面跳转或组件交互、方案还有缺口、架构或技术栈或中间件或存储或接口或上线方式还不明确、或者用户运行这个 skill 时使用。
+  Use when drawing out the expected frontend or backend technical solution by asking, when the technical solution is still incomplete, when page flow, component interaction, architecture, stack, middleware, storage, API, or rollout is unclear, or when the user runs this skill. Do not use it to draw out the requirement.
 ---
 
 # 问清楚技术方案

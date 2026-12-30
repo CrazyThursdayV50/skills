@@ -2,8 +2,8 @@
 name: c-rule-code-solid
 description: >
   用 SOLID 原则写代码，也用它做 code review。五条是单一职责、开闭、里氏替换、接口隔离、依赖倒置。
-  在写代码要按 SOLID、做 code review 要查 SOLID、或者用户运行 /c-rule-code-solid 时使用。
-  Use when writing code by the SOLID principles, when reviewing code against SOLID, or when the user runs /c-rule-code-solid.
+  在写代码要按 SOLID、做 code review 要查 SOLID、或者用户运行这个 skill 时使用。
+  Use when writing code by the SOLID principles, when reviewing code against SOLID, or when the user runs this skill.
 ---
 
 # 按 SOLID 写代码、做 Code Review

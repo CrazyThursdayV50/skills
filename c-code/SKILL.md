@@ -4,7 +4,7 @@ description: >
   如果正在编写代码，或者需要决定代码该怎么写，都按照本 skill 来做。
   先弄清楚这次要实现什么功能，条件允许时尽量了解需求文档和技术方案，再选定这次要用的代码相关 skill，设计代码结构，再分步写代码和测试，然后把提交交给版本管理 skill，把 code review 交给 code review skill，把复查交给处理 code review 结果的 skill。
   If code is being written, or the way to write code needs to be decided, follow this skill.
-  Use when the user runs /c-code.
+  Use when the user runs this skill.
 ---
 
 # 编写代码

@@ -2,8 +2,8 @@
 name: c-rule-arch-ddd
 description: >
   按 DDD 写代码。一个限界上下文一套四层目录：interfaces、application、domain、infra。domain 按聚合再分，仓储接口和领域规则在 domain，数据库、缓存、消息和外部系统的实现在 infra。业务规则写在实体、值对象和聚合上。领域服务只串联这些对象和仓储接口。应用服务只编排用例。跨聚合用标识引用，一次事务只改一个聚合；跨上下文的模型经 infra 里的防腐实现译进来。生成每一层目录时，在该目录下写 README.md 说明这一层。做 code review 时，也把这些规则当编码规范。
-  在代码风格是 DDD、要按领域驱动设计分模块或包、要定项目目录或代码架构、要写聚合、实体、值对象、领域服务、仓储或防腐层、做 code review 要按 DDD 编码规范来查，或者用户运行 /c-rule-arch-ddd 时使用。
-  Use when the code style is DDD, when splitting modules or packages by domain-driven design, when laying out project directories, when writing aggregates, entities, value objects, domain services, repositories, or anticorruption layers, when a code review should use DDD as the coding standard, or when the user runs /c-rule-arch-ddd.
+  在代码风格是 DDD、要按领域驱动设计分模块或包、要定项目目录或代码架构、要写聚合、实体、值对象、领域服务、仓储或防腐层、做 code review 要按 DDD 编码规范来查，或者用户运行这个 skill 时使用。
+  Use when the code style is DDD, when splitting modules or packages by domain-driven design, when laying out project directories, when writing aggregates, entities, value objects, domain services, repositories, or anticorruption layers, when a code review should use DDD as the coding standard, or when the user runs this skill.
 ---
 
 # 按 DDD 写代码

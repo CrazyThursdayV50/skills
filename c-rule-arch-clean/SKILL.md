@@ -2,8 +2,8 @@
 name: c-rule-arch-clean
 description: >
   按六边形架构写后端代码，也就是简洁架构里的端口与适配器。目录是 domain、application、infra。入站是 HTTP、RPC、消息消费和定时任务，出站是数据库、消息发布和外部系统。源码依赖只指向内层。端口定义在 application，适配器实现在 infra。跨边界只传简单数据，不把实体或数据库行传过边界。生成每一层目录时，在该目录下写 README.md 说明这一层。做 code review 时，也把这些规则当编码规范。
-  在代码风格是六边形、简洁架构、整洁架构或端口与适配器，要定后端项目目录或代码架构，要划定用例、实体、入站适配器、出站适配器或依赖方向、做 code review 要按六边形或简洁架构的编码规范来查，或者用户运行 /c-rule-arch-clean 时使用。
-  Use when the code style is hexagonal, clean architecture, or ports and adapters, when laying out a backend's directories, when placing use cases, entities, inbound or outbound adapters, or dependency direction, when a code review should use this architecture as the coding standard, or when the user runs /c-rule-arch-clean.
+  在代码风格是六边形、简洁架构、整洁架构或端口与适配器，要定后端项目目录或代码架构，要划定用例、实体、入站适配器、出站适配器或依赖方向、做 code review 要按六边形或简洁架构的编码规范来查，或者用户运行这个 skill 时使用。
+  Use when the code style is hexagonal, clean architecture, or ports and adapters, when laying out a backend's directories, when placing use cases, entities, inbound or outbound adapters, or dependency direction, when a code review should use this architecture as the coding standard, or when the user runs this skill.
 ---
 
 # 按六边形架构写代码
