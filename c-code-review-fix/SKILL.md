@@ -1,8 +1,8 @@
 ---
 name: c-code-review-fix
 description: >
-  处理 code review 结果。当用户要处理 CR 报告、处理 CR 评论、按 review 结果修代码时触发。先并行核实每条问题是否属实、要不要修；核实完直接处理。要修的问题一起修好并提交；再做一次整体 code review。远程 CR 评论的拉取、回复和 resolve 使用对应平台的 skill。确认问题已经解决或不用解决之后，才 resolve 对应评论。问题没有解决时，按修复、review 循环处理；循环超过 3 轮就停止，记下未解决的问题，最后汇报。
-  Handle code review results from HTML reports and remote review comments. Verify issues in parallel, then act without waiting for another confirmation. Fix the ones that need fixing in one batch, commit once, then run a full review. Use the platform skill to fetch, reply to, and resolve remote comments. Resolve a comment only after confirming the issue is solved or does not need to be solved. If an issue is not solved, repeat fix and review. After 3 rounds, stop, record the unsolved issue, and report it at the end.
+  处理 code review 结果。当用户要处理 CR 报告、处理 CR 评论、按 review 结果修代码时触发。先并行核实每条问题是否属实、要不要修；核实完直接处理。要修的问题一起修好并提交，涉及远程评论时先推送再回复；再做一次整体 code review。远程 CR 评论的拉取、回复和 resolve 使用对应平台的 skill。确认问题已经解决或不用解决之后，才 resolve 对应评论。问题没有解决时，按修复、review 循环处理；循环超过 3 轮就停止，记下未解决的问题，最后汇报。
+  Handle code review results from HTML reports and remote review comments. Verify issues in parallel, then act without waiting for another confirmation. Fix the ones that need fixing in one batch, commit once, push before replying to remote comments, then run a full review. Use the platform skill to fetch, reply to, and resolve remote comments. Resolve a comment only after confirming the issue is solved or does not need to be solved. If an issue is not solved, repeat fix and review. After 3 rounds, stop, record the unsolved issue, and report it at the end.
   Use when the user asks to handle CR results, CR comments, review findings, 处理评论, 回复 CR, MR 评论, or runs /c-code-review-fix.
 ---
 
@@ -12,13 +12,17 @@ description: >
 
 整个处理要持续进行。先核实，再修复，再整体 review。核实完直接处理，不修复的写明理由。确认问题已经解决，或者确认问题不用解决之后，才 resolve 对应的远程评论。问题没有解决时，继续修复再 review。修复和整体 review 最多做 3 轮。做完 3 轮之后仍未解决的问题，停止循环，记下来，最后汇报。
 
+## 缺少对应的 skill 时
+
+下面要用某个 skill，而本机没有安装时，告诉用户缺的是哪一种，并让用户补充。用户补充了，就按补充的内容做。用户不补充，就由模型按自己的能力自动处理这一步。
+
 ## 收集问题
 
 先把这次要处理的问题收齐。
 
 用户给了 HTML 报告，就从报告里取出必须修改和建议修改。
 
-用户给了远程 CR 评论，先扫描本机安装了哪些负责该平台操作的 skill。只找到一份，就记下这次用这一份。找到多份，就列出来让用户选一份。一份都没有，就停下来告诉用户。选定之后，用这份 skill 取出还没处理完的评论。每条评论记下定位信息、作者和评论内容。
+用户给了远程 CR 评论，先扫描本机安装了哪些负责该平台操作的 skill。只找到一份，就记下这次用这一份。找到多份，就列出来让用户选一份。一份都没有，就按「缺少对应的 skill 时」处理。选定之后，用这份 skill 取出还没处理完的评论。每条评论记下定位信息、作者和评论内容。
 
 用户两种都给了，就都收进来。
 
@@ -28,7 +32,7 @@ description: >
 
 开始处理前，扫描本机安装了哪些负责做 code review 的 skill。
 
-只找到一份，就记下这次用这一份。找到多份，就列出来让用户选一份。一份都没有，就停下来告诉用户。
+只找到一份，就记下这次用这一份。找到多份，就列出来让用户选一份。一份都没有，就按「缺少对应的 skill 时」处理。
 
 选定之前，不开始核实，也不开始修复。
 
@@ -52,7 +56,7 @@ description: >
 
 全部修完之后提交一次。提交按负责版本管理的 skill 来做。
 
-提交之后，来自远程评论并且已经修好的问题，用选定的平台 skill 回复这条评论。回复写明已修复，并附上这次提交的链接。这时还不要 resolve。来自报告的问题，在对话里说明已经修好。
+这一轮有来自远程评论并且已经修好的问题时，提交之后先把这次提交推送到远程。推送按负责版本管理的 skill 来做。推送成功之后，再用选定的平台 skill 回复这条评论。回复写明已修复，并附上这次提交的链接。推送失败时，不回复，停下来告诉用户。这一轮只修了报告里的问题时，不用推送。这时还不要 resolve。来自报告的问题，在对话里说明已经修好。
 
 ## 整体 Code Review
 

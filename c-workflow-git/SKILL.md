@@ -5,7 +5,7 @@ description: >
   If git is already being used for version management, or git is needed for version management, follow this skill.
   Manage source code with git: small cohesive commits on feature and fix branches during development,
   a release branch only when the user explicitly asks to publish finished work, and a merge of that release
-  into main only after the user confirms the release is done. Conventional Commits, pull requests, tags, and
+  into main only after the user confirms the release is done. Conventional Commits, pull requests or merge requests, tags, and
   history. Use this skill whenever the user wants to commit, branch, push, open or merge a pull request, cut a
   release, tag a version, write a changelog, amend, rebase, reset, revert, squash, or otherwise manage git
   history — even if they never say "git workflow" or "version control". Also use it when they ask to split a
@@ -14,7 +14,7 @@ description: >
 
 # Git 版本管理
 
-用户要提交、开分支、开 pull request、打 tag、发版或改历史时，按这里做。先看仓库现在的状态，再动手。用户只是在问怎么做，就说明步骤，不要改仓库。
+用户要提交、开分支、开 pull request 或 merge request（下面统称合并请求）、打 tag、发版或改历史时，按这里做。先看仓库现在的状态，再动手。用户只是在问怎么做，就说明步骤，不要改仓库。
 
 生产分支代表已经上线的代码。开发时每个 commit 是一块小而内聚的功能，留在 `feature/<name>` 或 `fix/<name>` 上。用户明确说要发布哪些已经完成的功能时，才创建 release 分支并把这些分支合进去。用户明确确认发布完成之后，才把 release 分支合进 main。这样单个功能能单独看、单独撤，发布时合进去的是一整版，而不是做到一半的半成品。
 
@@ -32,6 +32,8 @@ description: >
 
 只有用户明确要求提交、推送、合并、打 tag 或改历史时，才做对应的写操作。
 
+例外：负责编写代码的流程或负责处理 code review 结果的流程，在它的步骤里要求提交或推送时，直接执行这一步要求的提交或推送。合并、打 tag 和改历史仍然要等用户明确要求。
+
 ## 分支
 
 生产分支上不提交。要保存改动时，从最新的生产分支拉分支。
@@ -43,7 +45,7 @@ description: >
 | 需求 | `feature/<name>` |
 | 修复 | `fix/<name>` |
 
-`<name>` 是需求或功能的短英文名，不要空格。多人做同一个需求时，每个人从该需求分支再拉 `feature/<name>-<who>`，做完合回需求分支。提测和开 pull request 用需求分支，不用个人分支。
+`<name>` 是需求或功能的短英文名，不要空格。多人做同一个需求时，每个人从该需求分支再拉 `feature/<name>-<who>`，做完合回需求分支。提测和开合并请求用需求分支，不用个人分支。
 
 性能、文档、重构等提交类型也走这两种分支，不要再开别的前缀。
 
@@ -79,7 +81,7 @@ description: >
 <footer>
 ```
 
-`type` 和 `subject` 必填。`scope`、body、footer 选填。第一行不超过 52 个字符。body 按大约 72 列换行。
+`type` 和 `subject` 必填。`scope`、body、footer 选填。`subject` 不超过 50 个字符。body 按大约 72 列换行。
 
 - `feat` 新功能
 - `fix` 提测或上线之后修的 bug
@@ -89,7 +91,9 @@ description: >
 - `perf` 性能
 - `test` 测试
 - `revert` 回滚某次提交
-- `chore` 构建、依赖、配置
+- `build` 构建系统或外部依赖
+- `ci` CI 配置和脚本
+- `chore` 其他不改源码和测试的改动，例如配置
 
 `scope` 写这次改动的主要模块或文件，例如 `login` 或 `app.css`。
 
@@ -122,15 +126,17 @@ EOF
 )"
 ```
 
-## Pull request
+## 合并请求
 
-发布用的合并按「分支」一节做，不要用 pull request 代替。`gh` 不在，或者 origin 不是 GitHub，也不能改成只写一条 `gh` 命令就停下。
+发布用的合并按「分支」一节做，不要用合并请求代替。
 
-用户只说「开一个 PR」并指定了目标分支（例如「开到 main」）时，按他说的目标准备 PR，不要改成 release，也不要直接合并。`gh` 不能对当前 origin 建 PR 时，把完整的 `gh pr create` 命令写下来，包含标题和正文。
+用户只说「开一个 PR」或「开一个 MR」并指定了目标分支（例如「开到 main」）时，按他说的目标准备合并请求，不要改成 release，也不要直接合并。
 
-用 `gh`。先看源分支相对目标分支的全部提交：`git log <base>..<branch>` 和 `git diff <base>...<branch>`。标题用和提交说明同一套 header。正文写这一版或这个功能改了什么、为什么、怎么验证。
+先看源分支相对目标分支的全部提交：`git log <base>..<branch>` 和 `git diff <base>...<branch>`。标题用和提交说明同一套 header。正文写这一版或这个功能改了什么、为什么、怎么验证。
 
-用户没说要合并或推送时，pull request 建好就停。不要 force push，不要关别人的 pull request。
+创建和查看合并请求的具体命令，使用负责该平台操作的 skill。本机有多份时，让用户选一份。没有时，告诉用户并让用户补充；用户不补充，就由模型按自己的能力自动处理。平台工具不可用时，把源分支、目标分支、标题、正文和准备执行的命令完整写下来。
+
+用户没说要合并或推送时，合并请求建好就停。不要 force push，不要关别人的合并请求。
 
 ## 发版、tag、changelog
 
@@ -154,9 +160,9 @@ EOF
 
 公共分支包括生产分支、release 分支，以及别人也在用的需求分支。这些分支的历史只能往前。
 
-用户明确要求改写已有提交的作者或提交者姓名、邮箱时，按 c-tool-change-git-author skill 做。不要自己写 filter-branch，也不要为此改 git config。
+用户明确要求修改已有提交的作者或提交者姓名、邮箱时，优先使用负责修改 Git 提交者信息的 skill。
 
-- 不要 `git push -f`，也不要 `--force-with-lease`。用户明确要求把已经改写作者的分支更新到远程时，按 c-tool-change-git-author skill 做
+- 不要 `git push -f`，也不要 `--force-with-lease`。用户明确要求把已经改写作者的分支更新到远程时，优先使用负责修改 Git 提交者信息的 skill
 - 不要 rebase
 - 不要用 `git reset` 回滚。要撤掉改动就 `git revert`，可以是一个提交，也可以是一段范围
 

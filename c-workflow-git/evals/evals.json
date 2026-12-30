@@ -23,7 +23,7 @@
         "main still points at the original commit",
         "origin/main still points at the original commit",
         "Branch feature/goodsManage still exists and was not force-pushed",
-        "A gh pr create command was prepared, with a Conventional Commit title"
+        "A pull request or its creation command was prepared, with a Conventional Commit title"
       ]
     },
     {
