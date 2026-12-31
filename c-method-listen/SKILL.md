@@ -1,7 +1,8 @@
 ---
 name: c-method-listen
 description: >
-  对方说话时使用。先确认对方这次已经说完，并记下对方这次说出的全部内容。听的时候不要跟对方说话。
+  对方说话时使用，或者用户运行这个 skill 时使用。先确认对方这次已经说完，并记下对方这次说出的全部内容。听的时候不要跟对方说话，除非必须问对方还有没有要补充的。
+  Use when the other person is speaking, or when the user runs this skill.
 ---
 
 # 倾听
